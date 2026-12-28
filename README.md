@@ -115,7 +115,7 @@ src/
 
 - 작업 전, 작업하는 레포에 이슈를 만들고 담당자와 해당 Project 지정
 - 제목 형식: `[FEAT] 기능명` / `[BUG] 버그명` / 그 외 `[타입] 작업명`
-- 이슈 템플릿(`.github/ISSUE_TEMPLATE`) 사용: 기능은 `feature.md`, 버그는 `bug.md`, 그 외는 `task.md`
+- 이슈 템플릿(`.github/ISSUE_TEMPLATE/task.md`) 양식에 맞춰 작성
 - Project 상태: Todo → In Progress → Done
 - 프론트·백엔드가 함께 필요한 기능도 이슈는 각각 생성
 
