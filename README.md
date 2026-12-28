@@ -12,6 +12,7 @@ UMC Plenjoy 프로젝트 프론트엔드
 - [스크립트](#스크립트)
 - [폴더 구조](#폴더-구조)
   - [폴더/파일 네이밍 규칙](#폴더파일-네이밍-규칙)
+  - [상세 코드 컨벤션](#상세-코드-컨벤션)
 - [협업 규칙](#협업-규칙)
   - [이슈 규칙](#이슈-규칙)
   - [브랜치 전략](#브랜치-전략)
@@ -77,17 +78,20 @@ pnpm dev
 
 ```text
 src/
-├── api/             # API 호출 (도메인별 폴더)
+├── api/
+│   └── [domain]/    # 도메인별 요청 함수, TanStack Query 훅
 ├── assets/          # 이미지, 폰트 등 정적 파일
 ├── components/
 │   ├── common/      # 앱 전체 공용 컴포넌트
 │   └── [domain]/    # 도메인 전용 컴포넌트
 ├── constants/       # 여러 도메인에서 공유하는 상수
-├── hooks/           # 커스텀 훅, TanStack Query 훅
+├── hooks/           # 커스텀 훅
 ├── lib/             # 외부 라이브러리 설정
-├── pages/           # 라우트 단위 페이지
+├── pages/
+│   └── [domain]/    # 라우트 단위 페이지
 ├── router/          # 라우트 설정
-├── types/           # TypeScript 타입 정의
+├── types/           # 여러 곳에서 재사용하는 타입
+│   └── api/         # API 응답 타입
 ├── utils/           # 유틸 함수
 ├── App.tsx
 ├── index.css        # 전역 스타일
@@ -95,21 +99,33 @@ src/
 ```
 
 - 아직 없는 폴더는 필요할 때 만듭니다.
-- import는 `@/`(= `src/`)로 시작합니다. (예: `@/pages/HomePage`)
+- import는 `@/`(= `src/`)로 시작합니다. (예: `@/pages/home/HomePage`)
 
 ### 폴더/파일 네이밍 규칙
 
-| 대상                              | 규칙                                                       | 예시                                 |
-| --------------------------------- | ---------------------------------------------------------- | ------------------------------------ |
-| 폴더 (도메인/기능 단위)           | kebab-case                                                 | `components/user-profile/`           |
-| 폴더 (컴포넌트 1개를 감싸는 경우) | PascalCase (컴포넌트명과 동일)                             | `ConfirmDialog/ConfirmDialog.tsx`    |
-| 컴포넌트 파일                     | PascalCase (컴포넌트명과 동일)                             | `LoginForm.tsx`                      |
-| 페이지 파일                       | 라우트 1개당 파일 1개, 같은 도메인에 여러 개면 폴더로 묶기 | `HomePage.tsx`, `auth/LoginPage.tsx` |
-| API 파일                          | camelCase 도메인명, `api/[domain]/`에 위치                 | `api/auth/auth.ts`                   |
-| TanStack Query 훅 파일            | `use[Domain]Queries`, `hooks/`에 위치                      | `useAuthQueries.ts`                  |
-| 타입 파일                         | camelCase 도메인명                                         | `auth.ts`                            |
+| 대상             | 규칙                                                                  | 예시                        |
+| ---------------- | --------------------------------------------------------------------- | --------------------------- |
+| 도메인 폴더      | kebab-case                                                            | `components/user-profile/`  |
+| 컴포넌트 폴더    | PascalCase (컴포넌트명과 동일)                                        | `components/common/Button/` |
+| 컴포넌트 파일    | PascalCase                                                            | `UserProfile.tsx`           |
+| 페이지 파일      | `pages/[domain]/[Name]Page.tsx`, 페이지가 하나여도 도메인 폴더에 위치 | `pages/home/HomePage.tsx`   |
+| API 요청 함수    | `api/[domain]/[domain].api.ts`                                        | `api/auth/auth.api.ts`      |
+| `useQuery` 훅    | `api/[domain]/[domain].query.ts`                                      | `api/auth/auth.query.ts`    |
+| `useMutation` 훅 | `api/[domain]/[domain].mutation.ts`                                   | `api/auth/auth.mutation.ts` |
+| API 응답 타입    | `types/api/`에 도메인별로 분리                                        | `types/api/auth.ts`         |
+| 커스텀 훅        | `use`로 시작하는 camelCase                                            | `hooks/useAuth.ts`          |
+| 유틸 함수        | camelCase                                                             | `utils/formatDate.ts`       |
+
+### 상세 코드 컨벤션
+
+Props·DTO 네이밍, 컴포넌트 작성, 상태 관리 등 상세 규칙은 노션을 따릅니다.
+
+- [Frontend Code Convention](https://app.notion.com/p/Frontend-Code-Convention-4408f466885d8045a4a3c14595e47f17)
+- [API 요청 컨벤션](https://app.notion.com/p/API-4438f466885d80b6a1f5dc89ad1f223f)
 
 ## 협업 규칙
+
+노션 [Git Convention](https://app.notion.com/p/Git-Convention-4408f466885d8094b97df3a8f7672d3f)을 기준으로 합니다.
 
 ### 이슈 규칙
 
