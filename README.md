@@ -1,8 +1,29 @@
 # Plenjoy FE
 
-[![CI](https://github.com/PLENJOY-UMC/Plenjoy_FE/actions/workflows/ci.yml/badge.svg)](https://github.com/PLENJOY-UMC/Plenjoy_FE/actions/workflows/ci.yml)
+<img width="300" alt="plenjoy_logo" src="https://github.com/user-attachments/assets/56db58c4-7f9d-44cf-ac7b-30c393965d57" />
 
-UMC Plenjoy 프로젝트 프론트엔드
+> **행사의 시작부터 즐겁게!** <br />
+> PLEN TOGETHER, ENJOY TOGETHER!
+
+UMC 11th Plenjoy 프로젝트 프론트엔드
+
+플렌조이(PLENJOY)는 행사 기획이 처음인 대학생과 소규모 조직을 위한 행사 특화 협업 웹앱입니다. AI 기획 가이드로 준비할 일을 정리하고, 업무 분담부터 참가자 관리와 자료 보관까지 한곳에서 이어갈 수 있습니다.
+
+## 프로젝트 링크
+
+- [GitHub Repository (FE)](https://github.com/PLENJOY-UMC/Plenjoy_FE)
+- [GitHub Repository (BE)](https://github.com/PLENJOY-UMC/Plenjoy_BE)
+
+## 주요 기능
+
+- **AI 기획 가이드**: 행사 정보를 바탕으로 준비 업무와 체크리스트 추천
+- **업무·일정 관리**: 담당자, 마감일, 진행 상태를 한곳에서 관리
+- **조직·운영진 협업**: 개인 또는 조직 단위로 행사를 만들고 운영진 초대
+- **참가 신청 관리**: 공개 링크로 신청을 받고 참가 확정 여부 관리
+- **출석 관리**: 행사 당일 출석 코드로 참가자 출석 확인
+- **행사 자료실**: 기획서, 회의록 등을 보관하고 다음 행사에 재활용
+
+> 현재 개발 중이며, 주요 기능은 기획안 기준입니다.
 
 ## 목차
 
