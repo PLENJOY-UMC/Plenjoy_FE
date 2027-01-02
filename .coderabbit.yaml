@@ -1,0 +1,28 @@
+language: 'ko-KR'
+reviews:
+  profile: 'chill'
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - '^dev$'
+  path_filters:
+    - '!**/pnpm-lock.yaml'
+  path_instructions:
+    - path: 'src/**/*.{ts,tsx}'
+      instructions: |
+        - 화살표 함수와 named export 사용
+        - any, enum 지양, Props는 interface로 선언
+        - 페이지는 pages/[domain]/XxxPage.tsx 형식
+        - API는 .api, .query, .mutation 파일로 분리
+    - path: 'src/main/java/**/*.java'
+      instructions: |
+        - DTO는 record + @Builder, 이름은 ReqDto/ResDto
+        - Entity의 @Builder는 생성자에 선언, @Setter와 @Data 지양
+        - 연관관계는 LAZY, enum은 EnumType.STRING
+        - 예외는 도메인별 ErrorStatus enum 사용
+chat:
+  auto_reply: true
