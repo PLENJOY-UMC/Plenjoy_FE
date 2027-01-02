@@ -57,7 +57,8 @@ React + TypeScript 프로젝트의 코드 작성·리뷰 기준입니다.
 - 페이지마다 다르게 보여줄 에러만 컴포넌트에서 처리합니다.
 - API 에러 타입은 `ApiError`로 통일합니다.
 - query key는 도메인 → 세부 액션 → 파라미터 순서의 key factory로 만듭니다.
-- 훅 이름: `use` + 동작 + 도메인 (`useDiaryList`, `useCreateDiary`)
+- 조회 훅(`useQuery`): `use + 도메인 + 대상` (예: `useDiaryList`, `useDiaryDetail`)
+- 변경 훅(`useMutation`): `use + 동작 + 도메인` (예: `useCreateDiary`, `useDeleteDiary`)
 - mutation 성공 시 관련 쿼리를 `invalidateQueries`로 무효화합니다.
 - 환경 변수는 `VITE_` 접두사와 UPPER_SNAKE_CASE를 사용합니다.
 
