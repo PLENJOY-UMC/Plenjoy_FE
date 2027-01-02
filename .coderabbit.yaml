@@ -9,7 +9,6 @@ reviews:
     drafts: false
     base_branches:
       - '^dev$'
-      - '^main$'
   path_filters:
     - '!**/pnpm-lock.yaml'
   path_instructions:
